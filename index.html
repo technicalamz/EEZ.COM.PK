@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEZ - Get Your Products with Ease</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            outline: none !important;
+        }
+
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #4a5568;
+            --white: #ffffff;
+            --error-red: #ef4444;
+            --warning-orange: #f59e0b;
+            
+            /* Dark mode variables */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #4a5568;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a202c;
+            --bg-secondary: #2d3748;
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --border-color: #4a5568;
+            --card-bg: #2d3748;
+            --header-bg: #2d3748;
+            --light-gray: #2d3748;
+            --medium-gray: #4a5568;
+            --dark-gray: #e2e8f0;
+            --white: #2d3748;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Enhanced Header & Navigation */
+        .header {
+            background: var(--header-bg);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .logo-container:focus {
+            outline: none;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+            background: var(--light-gray);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .login-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .login-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        /* Cart & Wishlist Badges */
+        .nav-icon {
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: var(--text-primary);
+            -webkit-tap-highlight-color: transparent;
+            background: none;
+            border: none;
+        }
+
+        .nav-icon:hover {
+            background: var(--light-gray);
+            color: var(--primary-green);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--error-red);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-toggle:hover {
+            background: var(--light-gray);
+            transform: rotate(30deg);
+        }
+
+        /* Enhanced Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--text-primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: var(--header-bg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-menu-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-menu-links a:hover, .mobile-menu-links a.active {
+            color: var(--primary-green);
+            background: var(--light-gray);
+            border-left-color: var(--primary-green);
+        }
+
+        .mobile-menu-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            margin: 20px auto;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-right: 40px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bouncing Title Animation */
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bouncing-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .bouncing-green {
+            color: var(--primary-green);
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+
+        .bouncing-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--medium-gray) 0%, var(--light-gray) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .wishlist-btn.active {
+            color: #ef4444;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .add-to-cart:disabled {
+            background: var(--medium-gray);
+            cursor: not-allowed;
+        }
+
+        .add-to-cart:hover:not(:disabled) {
+            background: var(--dark-green);
+        }
+
+        /* Cart Styles */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--medium-gray) 0%, var(--light-gray) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* Checkout Styles */
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 40px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--medium-gray);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step.active .step-number {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .checkout-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .checkout-section.active {
+            display: block;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--primary-green);
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            color: var(--text-primary);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--error-red);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning-orange);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .form-control.error {
+            border-color: var(--error-red);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-footer a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .confirmation-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirmation-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .confirmation-modal.active .confirmation-content {
+            transform: scale(1);
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .confirmation-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .confirm-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .cancel-btn {
+            background: var(--medium-gray);
+            color: var(--text-primary);
+        }
+
+        .cancel-btn:hover {
+            background: #d1d5db;
+        }
+
+        /* Payment Method Styles */
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .payment-method.active {
+            border-color: var(--primary-green);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .payment-method input {
+            margin-right: 10px;
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--text-primary);
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-sidebar {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            height: fit-content;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .profile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .profile-nav-item {
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .profile-nav-item.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .profile-nav-item:hover:not(.active) {
+            background: var(--light-gray);
+        }
+
+        .profile-content {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .profile-section {
+            display: none;
+        }
+
+        .profile-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .order-card {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background: #fef3c7; color: #d97706; }
+        .status-completed { background: #d1fae5; color: #065f46; }
+        .status-shipped { background: #dbeafe; color: #1e40af; }
+        .status-cancelled { background: #fee2e2; color: #dc2626; }
+
+        .order-items {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .logout-btn {
+            background: var(--error-red);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        /* Dark Mode Toggle in Profile */
+        .dark-mode-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-green);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .category-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .category-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Product Details Page */
+        .product-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 10px 0;
+            transition: color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .back-button:hover {
+            color: var(--primary-green);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 0;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .spec-value {
+            color: var(--text-primary);
+        }
+
+        /* Contact Page Styles */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-icon {
+            background: var(--primary-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-content h4 {
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .contact-info-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-form-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .nav-actions .login-btn span {
+                display: none;
+            }
+            
+            .nav-actions .login-btn {
+                padding: 10px;
+            }
+            
+            .nav-actions {
+                gap: 8px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .checkout-steps {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            
+            .step {
+                min-width: 80px;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .bouncing-title {
+                font-size: 2rem;
+            }
+
+            .bouncing-subtitle {
+                font-size: 1rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .category-card {
+                padding: 30px 20px;
+            }
+
+            .product-details-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .bouncing-title {
+                font-size: 1.8rem;
+            }
+
+            .category-icon {
+                font-size: 3rem;
+            }
+
+            .category-name {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo-container" onclick="showPage('home-page')">
+                <div class="logo-text">EEZ<span>.</span></div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="javascript:void(0)" class="active" onclick="showPage('home-page')">Home</a>
+                <a href="javascript:void(0)" onclick="showPage('categories-page')">Categories</a>
+                <a href="javascript:void(0)" onclick="showPage('deals-page')">Deals</a>
+                <a href="javascript:void(0)" onclick="showPage('contact-page')">Contact</a>
+                <a href="javascript:void(0)" onclick="showPage('orders-page')">Orders</a>
+            </div>
+            
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="toggleDarkMode()" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <!-- Cart Icon -->
+                <div class="nav-icon" onclick="showPage('cart-page')" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cart-badge" style="display: none;">0</span>
+                </div>
+
+                <!-- Wishlist Icon -->
+                <div class="nav-icon" onclick="showPage('wishlist-page')" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+                </div>
+                
+                <!-- Login Button -->
+                <button class="login-btn" onclick="showPage('login-page')" id="authBtn">
+                    <i class="fas fa-user"></i> <span>Login</span>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-links">
+                <a href="javascript:void(0)" class="active" onclick="showPage('home-page')">Home</a>
+                <a href="javascript:void(0)" onclick="showPage('categories-page')">Categories</a>
+                <a href="javascript:void(0)" onclick="showPage('deals-page')">Deals</a>
+                <a href="javascript:void(0)" onclick="showPage('contact-page')">Contact</a>
+                <a href="javascript:void(0)" onclick="showPage('orders-page')">Orders</a>
+                <a href="javascript:void(0)" onclick="showPage('wishlist-page')">Wishlist</a>
+                <a href="javascript:void(0)" onclick="showPage('cart-page')">Cart</a>
+                <a href="javascript:void(0)" onclick="showPage('profile-page')">Profile</a>
+            </div>
+            <div class="mobile-menu-actions">
+                <button class="login-btn" onclick="showPage('login-page')" style="flex: 1; text-align: center;">
+                    <i class="fas fa-user"></i> Login
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="page-header">
+                <h1 class="bouncing-title">Welcome to <span class="bouncing-green">EEZ</span></h1>
+                <p class="bouncing-subtitle">Get your products with ease and fast delivery</p>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="product-search" class="form-control" 
+                       placeholder="Search products..." 
+                       onkeyup="filterProducts(this.value)">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="product-grid" id="home-products">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Categories Page -->
+        <div id="categories-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Shop by <span class="bouncing-green">Categories</span></h1>
+                <p class="bouncing-subtitle">Browse our wide range of product categories</p>
+            </div>
+            
+            <div class="categories-grid" id="categories-list">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Category Products Page -->
+        <div id="category-products-page" class="page">
+            <div class="page-header">
+                <button class="back-button" onclick="showPage('categories-page')">
+                    <i class="fas fa-arrow-left"></i> Back to Categories
+                </button>
+                <h1 class="bouncing-title" id="category-title">Category Products</h1>
+                <p class="bouncing-subtitle" id="category-subtitle">Browse all products in this category</p>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="category-search" class="form-control" 
+                       placeholder="Search products in this category..." 
+                       onkeyup="filterCategoryProducts(this.value)">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="product-grid" id="category-products">
+                <!-- Category products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Your <span class="bouncing-green">Shopping Cart</span></h1>
+                <p class="bouncing-subtitle">Review your items and proceed to checkout</p>
+            </div>
+            
+            <div id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            
+            <div id="cart-empty" style="text-align: center; padding: 40px; display: none;">
+                <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                <h3>Your cart is empty</h3>
+                <p>Start adding some products!</p>
+                <button class="login-btn" onclick="showPage('home-page')" style="margin-top: 20px;">Start Shopping</button>
+            </div>
+            
+            <div id="cart-summary" style="background: var(--card-bg); padding: 25px; border-radius: 10px; margin-top: 20px; display: none;">
+                <h3>Order Summary</h3>
+                <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rs 0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                    <span>Shipping:</span>
+                    <span id="shipping">Rs 250</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin: 15px 0; font-size: 1.2rem; font-weight: bold;">
+                    <span>Total:</span>
+                    <span id="total">Rs 250</span>
+                </div>
+                <button class="add-to-cart" onclick="showPage('checkout-page')" style="margin-top: 15px;">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkout-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Checkout</h1>
+                <p class="bouncing-subtitle">Complete your purchase</p>
+            </div>
+            
+            <div class="checkout-steps">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Shipping</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Payment</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+            
+            <div class="checkout-section active" id="shipping-section">
+                <h2>Shipping Information</h2>
+                <form id="shipping-form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Full Name" required id="shipping-name">
+                        <div class="error-message" id="shipping-name-error">Please enter your full name</div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" required id="shipping-email">
+                        <div class="error-message" id="shipping-email-error">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Address" required id="shipping-address">
+                        <div class="error-message" id="shipping-address-error">Please enter your address</div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Phone Number" required id="shipping-phone">
+                        <div class="error-message" id="shipping-phone-error">Please enter a valid phone number</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="City" required id="shipping-city">
+                            <div class="error-message" id="shipping-city-error">Please enter your city</div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="ZIP Code" required id="shipping-zip">
+                            <div class="error-message" id="shipping-zip-error">Please enter your ZIP code</div>
+                        </div>
+                    </div>
+                </form>
+                <button class="add-to-cart" onclick="nextCheckoutStep()" id="shipping-continue-btn">
+                    Continue to Payment
+                </button>
+            </div>
+            
+            <div class="checkout-section" id="payment-section">
+                <h2>Payment Method</h2>
+                <p style="margin-bottom: 20px;">Select your preferred payment method</p>
+                
+                <div class="payment-method active" onclick="selectPaymentMethod('cod', event)">
+                    <input type="radio" name="payment" id="cod" checked>
+                    <i class="fas fa-money-bill-wave payment-icon"></i>
+                    <div>
+                        <h4>Cash on Delivery</h4>
+                        <p>Pay when you receive your order</p>
+                    </div>
+                </div>
+                
+                <button class="add-to-cart" onclick="confirmOrder()" style="margin-top: 20px;" id="place-order-btn">
+                    Place Order
+                </button>
+            </div>
+            
+            <div class="checkout-section" id="confirmation-section">
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary-green); margin-bottom: 20px;"></i>
+                    <h2>Order Confirmed!</h2>
+                    <p>Thank you for your purchase. Your order has been placed successfully.</p>
+                    <p style="margin: 20px 0;"><strong>Order #: <span id="order-number">EEZ-12345</span></strong></p>
+                    <p style="margin: 10px 0;">Payment Method: <strong>Cash on Delivery</strong></p>
+                    <button class="add-to-cart" onclick="showPage('home-page')">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wishlist Page -->
+        <div id="wishlist-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Your <span class="bouncing-green">Wishlist</span></h1>
+                <p class="bouncing-subtitle">Save items you love for later</p>
+            </div>
+            
+            <div class="product-grid" id="wishlist-products">
+                <!-- Wishlist products will be loaded here -->
+            </div>
+            
+            <div id="wishlist-empty" style="text-align: center; padding: 40px; display: none;">
+                <i class="fas fa-heart" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                <h3>Your wishlist is empty</h3>
+                <p>Start adding items you love!</p>
+                <button class="login-btn" onclick="showPage('home-page')" style="margin-top: 20px;">Start Shopping</button>
+            </div>
+        </div>
+
+        <!-- Product Details Page -->
+        <div id="product-details-page" class="page">
+            <!-- Product details will be loaded here dynamically -->
+        </div>
+
+        <!-- Orders Page -->
+        <div id="orders-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Your <span class="bouncing-green">Orders</span></h1>
+                <p class="bouncing-subtitle">View your order history</p>
+            </div>
+            
+            <div id="orders-list">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Your <span class="bouncing-green">Profile</span></h1>
+                <p class="bouncing-subtitle">Manage your account and view your orders</p>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <!-- Avatar will be set dynamically -->
+                        </div>
+                        <h3 id="profile-name">Guest User</h3>
+                        <p id="profile-email" style="color: var(--text-secondary); font-size: 0.9rem;">Not logged in</p>
+                    </div>
+                    
+                    <div class="profile-nav">
+                        <button class="profile-nav-item active" onclick="showProfileSection('overview')">
+                            <i class="fas fa-user" style="margin-right: 10px;"></i>Profile Overview
+                        </button>
+                        <button class="profile-nav-item" onclick="showProfileSection('orders')">
+                            <i class="fas fa-shopping-bag" style="margin-right: 10px;"></i>My Orders
+                        </button>
+                        <button class="profile-nav-item" onclick="showProfileSection('settings')">
+                            <i class="fas fa-cog" style="margin-right: 10px;"></i>Account Settings
+                        </button>
+                    </div>
+                    
+                    <button class="logout-btn" onclick="logout()" id="logout-btn" style="display: none;">
+                        <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>Logout
+                    </button>
+                </div>
+                
+                <div class="profile-content">
+                    <!-- Profile Overview Section -->
+                    <div id="profile-overview" class="profile-section active">
+                        <h2>Profile Overview</h2>
+                        <div id="profile-guest" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-user" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                            <h3>Welcome to EEZ!</h3>
+                            <p>Please log in to view your profile details and order history.</p>
+                            <button class="login-btn" onclick="showPage('login-page')" style="margin-top: 20px;">Login to Your Account</button>
+                        </div>
+                        <div id="profile-user" style="display: none;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                                <div style="background: var(--light-gray); padding: 20px; border-radius: 8px;">
+                                    <h4>Account Information</h4>
+                                    <p><strong>Name:</strong> <span id="overview-name">-</span></p>
+                                    <p><strong>Email:</strong> <span id="overview-email">-</span></p>
+                                    <p><strong>Member Since:</strong> <span id="overview-join-date">-</span></p>
+                                </div>
+                                <div style="background: var(--light-gray); padding: 20px; border-radius: 8px;">
+                                    <h4>Order Statistics</h4>
+                                    <p><strong>Total Orders:</strong> <span id="overview-total-orders">0</span></p>
+                                    <p><strong>Pending Orders:</strong> <span id="overview-pending-orders">0</span></p>
+                                    <p><strong>Total Spent:</strong> <span id="overview-total-spent">Rs 0</span></p>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 30px;">
+                                <h4>Recent Orders</h4>
+                                <div id="recent-orders-list">
+                                    <!-- Recent orders will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- My Orders Section -->
+                    <div id="profile-orders" class="profile-section">
+                        <h2>My Orders</h2>
+                        <div id="orders-content">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Account Settings Section -->
+                    <div id="profile-settings" class="profile-section">
+                        <h2>Account Settings</h2>
+                        <div id="settings-content">
+                            <!-- Settings will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div style="max-width: 400px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="text-align: center; margin-bottom: 30px;">Login to EEZ</h2>
+                
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email" id="login-email">
+                    <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Password" id="login-password">
+                    <div class="error-message" id="login-password-error">Please enter your password</div>
+                </div>
+                
+                <button class="add-to-cart" onclick="login()" style="width: 100%;" id="login-btn">
+                    Login
+                </button>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="javascript:void(0)" onclick="showPage('signup-page')">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signup-page" class="page">
+            <div style="max-width: 400px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="text-align: center; margin-bottom: 30px;">Create Account</h2>
+                
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Full Name" id="signup-name">
+                    <div class="error-message" id="signup-name-error">Please enter your full name</div>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email" id="signup-email">
+                    <div class="error-message" id="signup-email-error">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Password" id="signup-password">
+                    <div class="error-message" id="signup-password-error">Password must be at least 6 characters</div>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Confirm Password" id="signup-confirm-password">
+                    <div class="error-message" id="signup-confirm-password-error">Passwords do not match</div>
+                </div>
+                
+                <button class="add-to-cart" onclick="signup()" style="width: 100%;" id="signup-btn">
+                    Create Account
+                </button>
+                
+                <div class="form-footer">
+                    <p>Already have an account? <a href="javascript:void(0)" onclick="showPage('login-page')">Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deals Page -->
+        <div id="deals-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Special <span class="bouncing-green">Deals</span></h1>
+                <p class="bouncing-subtitle">Amazing discounts just for you</p>
+            </div>
+            
+            <div class="product-grid" id="deals-products">
+                <!-- Deal products will be loaded here -->
+            </div>
+            
+            <div id="deals-empty" style="text-align: center; padding: 40px; display: none;">
+                <i class="fas fa-tag" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                <h3>No deals available</h3>
+                <p>Check back later for amazing offers!</p>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page">
+            <div class="page-header">
+                <h1 class="bouncing-title">Contact <span class="bouncing-green">Us</span></h1>
+                <p class="bouncing-subtitle">We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h4>Our Location</h4>
+                            <p>123 E-commerce Street<br>Karachi, Pakistan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h4>Phone Number</h4>
+                            <p>+92 300 1234567<br>Mon - Fri, 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h4>Email Address</h4>
+                            <p>support@eez.page.gd<br>info@eez.page.gd</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <h2 style="margin-bottom: 20px;">Send us a Message</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Your Name" required id="contact-name">
+                            <div class="error-message" id="contact-name-error">Please enter your name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="your@email.com" required id="contact-email">
+                            <div class="error-message" id="contact-email-error">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="Message Subject" required id="contact-subject">
+                            <div class="error-message" id="contact-subject-error">Please enter a subject</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" placeholder="Your message here..." required id="contact-message"></textarea>
+                            <div class="error-message" id="contact-message-error">Please enter your message</div>
+                        </div>
+                        
+                        <button class="add-to-cart" type="button" onclick="submitContactForm()" style="width: 100%;" id="contact-submit-btn">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Confirmation Modal -->
+    <div class="confirmation-modal" id="order-confirmation-modal">
+        <div class="confirmation-content">
+            <i class="fas fa-shopping-bag" style="font-size: 3rem; color: var(--primary-green); margin-bottom: 20px;"></i>
+            <h2>Confirm Your Order</h2>
+            <p>Are you sure you want to place this order?</p>
+            <div style="text-align: left; background: var(--light-gray); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Items:</strong> <span id="confirm-item-count">0</span></p>
+                <p><strong>Total:</strong> <span id="confirm-total">Rs 0</span></p>
+                <p><strong>Payment:</strong> Cash on Delivery</p>
+            </div>
+            <div class="confirmation-buttons">
+                <button class="cancel-btn" onclick="closeConfirmationModal()">Cancel</button>
+                <button class="confirm-btn" onclick="processOrder()" id="confirm-order-btn">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script>
+        // ✅ COMPLETE SERVER CONFIGURATION
+        const SERVER_CONFIG = {
+            baseUrl: 'https://eez.page.gd/api.php/api',
+            endpoints: {
+                products: '/products',
+                orders: '/orders',
+                register: '/register',
+                login: '/login',
+                contact: '/contact'
+            }
+        };
+
+        // Store settings with Pakistani Rupees
+        const STORE_SETTINGS = {
+            currency: 'PKR',
+            currencySymbol: 'Rs ',
+            shippingFee: 250,
+            storeName: 'EEZ Store'
+        };
+
+        // ✅ ENHANCED PRODUCT DATABASE WITH 2025 SMARTPHONES AND OTHER CATEGORIES
+        const smartphoneProducts2025 = [
+            {
+                id: 101,
+                name: "Samsung Galaxy S35 Ultra 5G",
+                price: 249999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://images.samsung.com/is/image/samsung/p6pim/global/feature/164815983/global-feature-thin-and-light-with-s-pen-532118209?$FB_TYPE_A_MO_JPG$"],
+                description: "2025 Flagship with 200MP Camera, S-Pen, 5000mAh Battery",
+                stock: 15,
+                status: "active",
+                specs: {
+                    display: "6.9-inch Dynamic AMOLED 2X",
+                    processor: "Snapdragon 8 Gen 4",
+                    ram: "16GB",
+                    storage: "512GB/1TB",
+                    camera: "200MP + 50MP + 12MP + 10MP",
+                    battery: "5000mAh",
+                    charging: "45W Fast Charging",
+                    os: "Android 15"
+                }
+            },
+            {
+                id: 102,
+                name: "Huawei P70 Pro+",
+                price: 199999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://consumer-img.huawei.com/content/dam/huawei-cbg-site/common/mkt/list/image/phones/p70-pro-plus/p70-pro-plus-black.png"],
+                description: "Leica Quad Camera, HarmonyOS 4.0, Satellite Connectivity",
+                stock: 12,
+                status: "active",
+                specs: {
+                    display: "6.8-inch OLED LTPO",
+                    processor: "Kirin 9100",
+                    ram: "12GB",
+                    storage: "512GB/1TB",
+                    camera: "50MP + 48MP + 40MP + TOF",
+                    battery: "4800mAh",
+                    charging: "100W Wired + 50W Wireless",
+                    os: "HarmonyOS 4.0"
+                }
+            },
+            {
+                id: 103,
+                name: "Oppo Find X7 Ultra",
+                price: 179999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://image.oppo.com/content/dam/oppo/common/mkt/smartphone/find-x7-ultra/list/black.png"],
+                description: "Hasselblad Quad Camera, MariSilicon X NPU",
+                stock: 18,
+                status: "active",
+                specs: {
+                    display: "6.82-inch AMOLED 120Hz",
+                    processor: "Snapdragon 8 Gen 4",
+                    ram: "16GB",
+                    storage: "512GB",
+                    camera: "50MP + 50MP + 50MP + 32MP",
+                    battery: "5000mAh",
+                    charging: "100W SuperVOOC",
+                    os: "ColorOS 14"
+                }
+            },
+            {
+                id: 104,
+                name: "Vivo X100 Pro+",
+                price: 169999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.vivo.com/content/dam/vivo/global/smartphone/x100-pro-plus/images/kv/kv-product.png"],
+                description: "Zeiss Optics, V3 Imaging Chip, 200x Zoom",
+                stock: 20,
+                status: "active",
+                specs: {
+                    display: "6.78-inch E7 AMOLED",
+                    processor: "Snapdragon 8 Gen 4",
+                    ram: "12GB",
+                    storage: "512GB",
+                    camera: "50MP + 64MP + 50MP",
+                    battery: "4700mAh",
+                    charging: "120W FlashCharge",
+                    os: "Funtouch OS 14"
+                }
+            },
+            {
+                id: 105,
+                name: "Infinix Zero 30 Ultra 5G",
+                price: 89999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.infinixmobility.com/fileadmin/user_upload/global/product/zero-30-ultra/images/kv/zero-30-ultra-kv.png"],
+                description: "144Hz AMOLED, 108MP OIS Camera, Dimensity 9200",
+                stock: 25,
+                status: "active",
+                specs: {
+                    display: "6.7-inch AMOLED 144Hz",
+                    processor: "MediaTek Dimensity 9200",
+                    ram: "12GB",
+                    storage: "256GB",
+                    camera: "108MP + 8MP + 2MP",
+                    battery: "5000mAh",
+                    charging: "68W Fast Charging",
+                    os: "XOS 13"
+                }
+            },
+            {
+                id: 106,
+                name: "Tecno Phantom V Fold 2",
+                price: 129999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.tecno-mobile.com/fileadmin/user_upload/global/product/phantom-v-fold-2/images/kv/phantom-v-fold-2-kv.png"],
+                description: "Foldable LTPO AMOLED, Dual 50MP Cameras",
+                stock: 8,
+                status: "active",
+                specs: {
+                    display: "7.8-inch Foldable LTPO AMOLED",
+                    processor: "MediaTek Dimensity 9200+",
+                    ram: "12GB",
+                    storage: "512GB",
+                    camera: "50MP + 50MP + 13MP",
+                    battery: "4800mAh",
+                    charging: "67W Fast Charging",
+                    os: "HIOS 13"
+                }
+            },
+            {
+                id: 107,
+                name: "Itel Vision 5 Plus",
+                price: 34999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.itel-mobile.com/fileadmin/user_upload/global/product/vision-5-plus/images/kv/vision-5-plus-kv.png"],
+                description: "90Hz Display, 6000mAh Battery, 48MP AI Camera",
+                stock: 30,
+                status: "active",
+                specs: {
+                    display: "6.6-inch IPS LCD 90Hz",
+                    processor: "Unisoc T616",
+                    ram: "6GB",
+                    storage: "128GB",
+                    camera: "48MP + 2MP + 2MP",
+                    battery: "6000mAh",
+                    charging: "18W Fast Charging",
+                    os: "Android 14 Go"
+                }
+            },
+            {
+                id: 108,
+                name: "Samsung Galaxy A55 5G",
+                price: 84999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://images.samsung.com/is/image/samsung/p6pim/global/feature/164815983/global-feature-slim-and-stylish-532118209?$FB_TYPE_A_MO_JPG$"],
+                description: "Super AMOLED, 50MP Camera, IP67 Water Resistant",
+                stock: 22,
+                status: "active",
+                specs: {
+                    display: "6.4-inch Super AMOLED",
+                    processor: "Exynos 1480",
+                    ram: "8GB",
+                    storage: "256GB",
+                    camera: "50MP + 12MP + 5MP",
+                    battery: "4500mAh",
+                    charging: "25W Fast Charging",
+                    os: "Android 15"
+                }
+            },
+            {
+                id: 109,
+                name: "Huawei Nova 12 Pro",
+                price: 99999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://consumer-img.huawei.com/content/dam/huawei-cbg-site/common/mkt/list/image/phones/nova-12-pro/nova-12-pro-silver.png"],
+                description: "Ultra Vision Camera, 100W SuperCharge",
+                stock: 16,
+                status: "active",
+                specs: {
+                    display: "6.72-inch OLED 120Hz",
+                    processor: "Snapdragon 7+ Gen 3",
+                    ram: "12GB",
+                    storage: "512GB",
+                    camera: "50MP + 8MP + 2MP",
+                    battery: "4600mAh",
+                    charging: "100W Wired + 50W Wireless",
+                    os: "HarmonyOS 4.0"
+                }
+            },
+            {
+                id: 110,
+                name: "Oppo Reno 11 Pro 5G",
+                price: 109999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://image.oppo.com/content/dam/oppo/common/mkt/smartphone/reno-11-pro/list/blue.png"],
+                description: "50MP Sony IMX890, 80W SuperVOOC",
+                stock: 14,
+                status: "active",
+                specs: {
+                    display: "6.7-inch AMOLED 120Hz",
+                    processor: "MediaTek Dimensity 8200",
+                    ram: "12GB",
+                    storage: "256GB",
+                    camera: "50MP + 8MP + 2MP",
+                    battery: "4600mAh",
+                    charging: "80W SuperVOOC",
+                    os: "ColorOS 14"
+                }
+            },
+            {
+                id: 111,
+                name: "Vivo V30 Pro",
+                price: 94999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.vivo.com/content/dam/vivo/global/smartphone/v30-pro/images/kv/kv-product.png"],
+                description: "Aura Light Portrait, 50MP Selfie Camera",
+                stock: 19,
+                status: "active",
+                specs: {
+                    display: "6.78-inch AMOLED 120Hz",
+                    processor: "MediaTek Dimensity 8200",
+                    ram: "12GB",
+                    storage: "256GB",
+                    camera: "50MP + 50MP + 12MP",
+                    battery: "4600mAh",
+                    charging: "80W FlashCharge",
+                    os: "Funtouch OS 14"
+                }
+            },
+            {
+                id: 112,
+                name: "Infinix Note 40 Pro",
+                price: 59999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.infinixmobility.com/fileadmin/user_upload/global/product/note-40-pro/images/kv/note-40-pro-kv.png"],
+                description: "120Hz AMOLED, 108MP Camera, 5000mAh",
+                stock: 28,
+                status: "active",
+                specs: {
+                    display: "6.78-inch AMOLED 120Hz",
+                    processor: "MediaTek Helio G99",
+                    ram: "8GB",
+                    storage: "256GB",
+                    camera: "108MP + 8MP + 2MP",
+                    battery: "5000mAh",
+                    charging: "45W Fast Charging",
+                    os: "XOS 13"
+                }
+            },
+            {
+                id: 113,
+                name: "Tecno Camon 30 Premier",
+                price: 69999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.tecno-mobile.com/fileadmin/user_upload/global/product/camon-30-premier/images/kv/camon-30-premier-kv.png"],
+                description: "4K 60fps Video, Sony IMX890 Sensor",
+                stock: 21,
+                status: "active",
+                specs: {
+                    display: "6.7-inch AMOLED 120Hz",
+                    processor: "MediaTek Dimensity 8020",
+                    ram: "8GB",
+                    storage: "256GB",
+                    camera: "50MP + 50MP + 13MP",
+                    battery: "4700mAh",
+                    charging: "70W Fast Charging",
+                    os: "HIOS 13"
+                }
+            },
+            {
+                id: 114,
+                name: "Itel S23+",
+                price: 29999,
+                category: "smartphones",
+                image: "mobile-alt",
+                images: ["https://www.itel-mobile.com/fileadmin/user_upload/global/product/s23-plus/images/kv/s23-plus-kv.png"],
+                description: "90Hz Display, 5000mAh, 50MP AI Camera",
+                stock: 35,
+                status: "active",
+                specs: {
+                    display: "6.6-inch IPS LCD 90Hz",
+                    processor: "Unisoc T606",
+                    ram: "4GB",
+                    storage: "128GB",
+                    camera: "50MP + 2MP + AI Lens",
+                    battery: "5000mAh",
+                    charging: "18W Fast Charging",
+                    os: "Android 14 Go"
+                }
+            }
+        ];
+
+        // ✅ ADDITIONAL PRODUCTS FOR OTHER CATEGORIES
+        const laptopProducts = [
+            {
+                id: 201,
+                name: "Dell XPS 15 2025",
+                price: 299999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps-notebooks/xps-15-9530/media-gallery/notebook-xps-15-9530-nt-blue-gallery-1.psd?fmt=pjpg&pscan=auto&scl=1&wid=3337&hei=2417&qlt=100,0&resMode=sharp2&size=3337,2417"],
+                description: "15-inch 4K OLED, Intel Core i9, 32GB RAM, 2TB SSD",
+                stock: 8,
+                status: "active",
+                specs: {
+                    display: "15.6-inch 4K OLED Touch",
+                    processor: "Intel Core i9-14900HX",
+                    ram: "32GB DDR5",
+                    storage: "2TB NVMe SSD",
+                    graphics: "NVIDIA RTX 4070 8GB",
+                    battery: "86Wh",
+                    weight: "1.8kg",
+                    os: "Windows 11 Pro"
+                }
+            },
+            {
+                id: 202,
+                name: "HP Spectre x360 16",
+                price: 259999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08586650.png"],
+                description: "2-in-1 Convertible, 16-inch 2.8K OLED, Intel Evo",
+                stock: 6,
+                status: "active",
+                specs: {
+                    display: "16-inch 2.8K OLED Touch",
+                    processor: "Intel Core i7-1360P",
+                    ram: "16GB LPDDR5",
+                    storage: "1TB PCIe NVMe SSD",
+                    graphics: "Intel Iris Xe",
+                    battery: "83Wh",
+                    weight: "2.0kg",
+                    os: "Windows 11 Home"
+                }
+            },
+            {
+                id: 203,
+                name: "Lenovo ThinkPad X1 Carbon",
+                price: 279999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://p1-ofp.static.pub/fes/cms/2023/03/15/8v9m6v5q8qjqj3v9t3c3c3c3c3c3c3c"],
+                description: "Business Ultrabook, 14-inch 2.8K, Intel vPro",
+                stock: 10,
+                status: "active",
+                specs: {
+                    display: "14-inch 2.8K OLED",
+                    processor: "Intel Core i7-1365U vPro",
+                    ram: "32GB LPDDR5",
+                    storage: "1TB PCIe Gen4 SSD",
+                    graphics: "Intel Iris Xe",
+                    battery: "57Wh",
+                    weight: "1.12kg",
+                    os: "Windows 11 Pro"
+                }
+            },
+            {
+                id: 204,
+                name: "Apple MacBook Pro 16-inch",
+                price: 449999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://www.apple.com/newsroom/images/product/mac/standard/Apple_MacBook-Pro_14-16-inch_10182021_big.jpg.large.jpg"],
+                description: "M3 Max Chip, 16-inch Liquid Retina XDR, 64GB RAM",
+                stock: 5,
+                status: "active",
+                specs: {
+                    display: "16.2-inch Liquid Retina XDR",
+                    processor: "Apple M3 Max",
+                    ram: "64GB Unified",
+                    storage: "2TB SSD",
+                    graphics: "40-core GPU",
+                    battery: "100Wh",
+                    weight: "2.1kg",
+                    os: "macOS Sonoma"
+                }
+            },
+            {
+                id: 205,
+                name: "ASUS ROG Zephyrus G16",
+                price: 329999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://dlcdnwebimgs.asus.com/gain/4EF5B3A5-3D5F-4A1A-9A9A-9A9A9A9A9A9A"],
+                description: "Gaming Laptop, Intel Core i9, RTX 4080, 240Hz",
+                stock: 7,
+                status: "active",
+                specs: {
+                    display: "16-inch 2.5K 240Hz IPS",
+                    processor: "Intel Core i9-13900HX",
+                    ram: "32GB DDR5",
+                    storage: "2TB PCIe 4.0 SSD",
+                    graphics: "NVIDIA RTX 4080 12GB",
+                    battery: "90Wh",
+                    weight: "2.3kg",
+                    os: "Windows 11 Home"
+                }
+            },
+            {
+                id: 206,
+                name: "Microsoft Surface Laptop 5",
+                price: 219999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/Surface-Laptop-5-Content-Card-13-5-Platinum-01-1?wid=406&hei=230&fit=crop"],
+                description: "13.5-inch Touch, Intel Evo, 16GB RAM, 512GB SSD",
+                stock: 12,
+                status: "active",
+                specs: {
+                    display: "13.5-inch PixelSense Touch",
+                    processor: "Intel Core i7-1255U",
+                    ram: "16GB LPDDR5",
+                    storage: "512GB SSD",
+                    graphics: "Intel Iris Xe",
+                    battery: "47.4Wh",
+                    weight: "1.27kg",
+                    os: "Windows 11 Home"
+                }
+            },
+            {
+                id: 207,
+                name: "Acer Swift X 14",
+                price: 189999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://static.acer.com/up/Resource/Acer/Laptops/Swift_X_14/Images/20240112/Swift-X-14-SFX14-72G_Modelmain.png"],
+                description: "14-inch 2.8K OLED, RTX 4050, Intel Core i7",
+                stock: 9,
+                status: "active",
+                specs: {
+                    display: "14.5-inch 2.8K OLED 120Hz",
+                    processor: "Intel Core i7-13700H",
+                    ram: "16GB LPDDR5",
+                    storage: "1TB PCIe SSD",
+                    graphics: "NVIDIA RTX 4050 6GB",
+                    battery: "76Wh",
+                    weight: "1.55kg",
+                    os: "Windows 11 Home"
+                }
+            },
+            {
+                id: 208,
+                name: "MSI Prestige 16 Studio",
+                price: 269999,
+                category: "laptops",
+                image: "laptop",
+                images: ["https://storage-asset.msi.com/global/picture/image/feature/nb/Prestige16/Prestige16-A13V-01.png"],
+                description: "Content Creation, 16-inch 4K OLED, RTX 4070",
+                stock: 6,
+                status: "active",
+                specs: {
+                    display: "16-inch 4K OLED 60Hz",
+                    processor: "Intel Core i9-13900H",
+                    ram: "64GB DDR5",
+                    storage: "2TB PCIe SSD",
+                    graphics: "NVIDIA RTX 4070 8GB",
+                    battery: "99.9Wh",
+                    weight: "2.1kg",
+                    os: "Windows 11 Pro"
+                }
+            }
+        ];
+
+        // Complete Database Simulation
+        const database = {
+            users: [],
+            products: [],
+            currentUser: null,
+            cart: [],
+            wishlist: [],
+            orders: [],
+            serverData: {
+                users: [],
+                orders: []
+            },
+            currentCategory: null
+        };
+
+        // Format price with Pakistani Rupees
+        function formatPrice(price) {
+            if (typeof price !== 'number') {
+                price = parseFloat(price) || 0;
+            }
+            return STORE_SETTINGS.currencySymbol + price.toLocaleString('en-PK');
+        }
+
+        // ✅ ENHANCED CATEGORIES DATA WITH DYNAMIC COUNTS
+        function getCategoriesWithProductCounts() {
+            const categories = [
+                {
+                    id: "smartphones",
+                    name: "Smartphones",
+                    icon: "mobile-alt",
+                    description: "Latest 2025 smartphones from top brands",
+                    count: 0,
+                    color: "#22c55e"
+                },
+                {
+                    id: "laptops",
+                    name: "Laptops & Computers",
+                    icon: "laptop",
+                    description: "High-performance laptops and computing devices",
+                    count: 0,
+                    color: "#3b82f6"
+                },
+                {
+                    id: "headsets",
+                    name: "Audio & Headphones",
+                    icon: "headphones",
+                    description: "Premium audio devices and headphones",
+                    count: 0,
+                    color: "#8b5cf6"
+                },
+                {
+                    id: "wearables",
+                    name: "Wearable Tech",
+                    icon: "smartwatch",
+                    description: "Smartwatches and fitness trackers",
+                    count: 0,
+                    color: "#f59e0b"
+                },
+                {
+                    id: "tablets",
+                    name: "Tablets & iPads",
+                    icon: "tablet",
+                    description: "Tablets for work and entertainment",
+                    count: 0,
+                    color: "#ef4444"
+                },
+                {
+                    id: "gaming",
+                    name: "Gaming",
+                    icon: "gamepad",
+                    description: "Gaming consoles and accessories",
+                    count: 0,
+                    color: "#ec4899"
+                }
+            ];
+            
+            // Calculate actual product counts
+            categories.forEach(category => {
+                category.count = database.products.filter(product => 
+                    product.category === category.id && 
+                    product.status !== 'inactive'
+                ).length;
+            });
+            
+            return categories;
+        }
+
+        // ✅ FIXED: Load products from admin storage with proper fallback
+        function loadProductsFromAdmin() {
+            console.log('🔄 Loading products from admin storage...');
+            const adminProducts = localStorage.getItem('eez-admin-products');
+            const customerProducts = localStorage.getItem('eez-customer-products');
+            
+            // Try admin products first (from admin panel)
+            if (adminProducts) {
+                try {
+                    const parsedProducts = JSON.parse(adminProducts);
+                    database.products = parsedProducts.map(product => ({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        category: product.category,
+                        description: product.description,
+                        image: product.image || 'box',
+                        stock: product.stock || 10,
+                        images: product.images || [],
+                        status: product.status || 'active',
+                        specs: product.specs || null
+                    }));
+                    console.log('✅ Products loaded from admin:', database.products.length);
+                    return true;
+                } catch (e) {
+                    console.error('Error parsing admin products:', e);
+                }
+            }
+            
+            // Fallback to customer products
+            if (customerProducts) {
+                try {
+                    database.products = JSON.parse(customerProducts);
+                    console.log('✅ Products loaded from customer storage:', database.products.length);
+                    return true;
+                } catch (e) {
+                    console.error('Error parsing customer products:', e);
+                }
+            }
+            
+            return false;
+        }
+
+        // ✅ FIXED: Load default products including 2025 smartphones and other categories
+        function loadDefaultProducts() {
+            database.products = [
+                ...smartphoneProducts2025,
+                ...laptopProducts,
+                // Additional products for other categories
+                { id: 301, name: 'Sony WH-1000XM5', price: 59999, category: 'headsets', image: 'headphones', description: 'Industry-leading noise cancellation wireless headphones', stock: 15, images: [], status: 'active' },
+                { id: 302, name: 'Apple AirPods Max', price: 79999, category: 'headsets', image: 'headphones', description: 'Premium over-ear headphones with spatial audio', stock: 8, images: [], status: 'active' },
+                { id: 303, name: 'Samsung Galaxy Watch 6', price: 44999, category: 'wearables', image: 'smartwatch', description: 'Advanced health monitoring smartwatch', stock: 12, images: [], status: 'active' },
+                { id: 304, name: 'Apple Watch Series 9', price: 69999, category: 'wearables', image: 'smartwatch', description: 'Most advanced Apple Watch with new features', stock: 10, images: [], status: 'active' },
+                { id: 305, name: 'iPad Pro 12.9-inch', price: 189999, category: 'tablets', image: 'tablet', description: 'Pro performance with M2 chip and Liquid Retina XDR', stock: 7, images: [], status: 'active' },
+                { id: 306, name: 'Samsung Galaxy Tab S9 Ultra', price: 149999, category: 'tablets', image: 'tablet', description: 'Large screen tablet with S Pen included', stock: 9, images: [], status: 'active' },
+                { id: 307, name: 'PlayStation 5 Pro', price: 119999, category: 'gaming', image: 'gamepad', description: 'Next-gen gaming console with 8K support', stock: 5, images: [], status: 'active' },
+                { id: 308, name: 'Xbox Series X', price: 99999, category: 'gaming', image: 'gamepad', description: 'Powerful gaming console with Game Pass', stock: 8, images: [], status: 'active' }
+            ];
+            console.log('✅ Default products loaded:', database.products.length);
+        }
+
+        // ✅ FIXED: Enhanced server request function with better error handling
+        async function serverRequest(endpoint, method = 'GET', data = null) {
+            try {
+                const url = SERVER_CONFIG.baseUrl + endpoint;
+                console.log(`🔄 Making ${method} request to: ${url}`);
+                
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                };
+                
+                if (data && (method === 'POST' || method === 'PUT')) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(url, options);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('✅ Server response:', result);
+                return result;
+                
+            } catch (error) {
+                console.error('❌ Server request failed:', error);
+                return { 
+                    success: false, 
+                    message: 'Server temporarily unavailable', 
+                    error: error.message,
+                    fallback: true
+                };
+            }
+        }
+
+        // ✅ FIXED: Save order to server function with proper fallback
+        async function saveOrderToServer(orderData) {
+            try {
+                const response = await serverRequest(SERVER_CONFIG.endpoints.orders, 'POST', orderData);
+                
+                if (response.success) {
+                    return response;
+                } else {
+                    // Fallback to localStorage
+                    return saveOrderLocal(orderData);
+                }
+            } catch (error) {
+                // Fallback to localStorage
+                return saveOrderLocal(orderData);
+            }
+        }
+
+        // ✅ FIXED: Save user to server with fallback
+        async function saveUserToServer(userData) {
+            try {
+                const response = await serverRequest(SERVER_CONFIG.endpoints.register, 'POST', userData);
+                return response;
+            } catch (error) {
+                // Fallback to localStorage
+                return saveUserLocal(userData);
+            }
+        }
+
+        // ✅ FIXED: Local storage fallback functions
+        function saveOrderLocal(orderData) {
+            try {
+                const orders = JSON.parse(localStorage.getItem('eez-server-orders') || '[]');
+                const orderId = 'EEZ-' + Date.now();
+                const newOrder = {
+                    ...orderData,
+                    id: orderId,
+                    userId: database.currentUser?.id,
+                    status: 'pending',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString()
+                };
+                orders.push(newOrder);
+                localStorage.setItem('eez-server-orders', JSON.stringify(orders));
+                
+                // Also add to local database for immediate access
+                database.orders.push(newOrder);
+                
+                return { success: true, message: 'Order saved locally', orderId: orderId, order: newOrder };
+            } catch (e) {
+                console.error('Error saving order locally:', e);
+                return { success: false, message: 'Failed to save order locally' };
+            }
+        }
+
+        function saveUserLocal(userData) {
+            try {
+                const users = JSON.parse(localStorage.getItem('eez-server-users') || '[]');
+                const newUser = {
+                    ...userData,
+                    id: Date.now(),
+                    createdAt: new Date().toISOString(),
+                    password: 'hashed_' + btoa(userData.password) // Simple demo hashing
+                };
+                users.push(newUser);
+                localStorage.setItem('eez-server-users', JSON.stringify(users));
+                
+                // Backup user data
+                backupUserData();
+                
+                return { success: true, message: 'User saved locally', user: newUser };
+            } catch (e) {
+                console.error('Error saving user locally:', e);
+                return { success: false, message: 'Failed to save user locally' };
+            }
+        }
+
+        // ✅ FIXED: User data backup functions
+        function backupUserData() {
+            try {
+                const users = JSON.parse(localStorage.getItem('eez-server-users') || '[]');
+                const currentUser = JSON.parse(localStorage.getItem('eez-user') || 'null');
+                
+                const backupData = {
+                    users: users,
+                    currentUser: currentUser,
+                    backupDate: new Date().toISOString()
+                };
+                
+                localStorage.setItem('eez-users-backup', JSON.stringify(backupData));
+                console.log('✅ User data backed up successfully');
+            } catch (e) {
+                console.error('Error backing up user data:', e);
+            }
+        }
+
+        function restoreUserData() {
+            try {
+                const backup = localStorage.getItem('eez-users-backup');
+                if (backup) {
+                    const backupData = JSON.parse(backup);
+                    localStorage.setItem('eez-server-users', JSON.stringify(backupData.users));
+                    if (backupData.currentUser) {
+                        localStorage.setItem('eez-user', JSON.stringify(backupData.currentUser));
+                    }
+                    console.log('✅ User data restored from backup');
+                }
+            } catch (e) {
+                console.error('Error restoring user data:', e);
+            }
+        }
+
+        // ✅ FIXED: Utility Functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            const re = /^[\+]?[0-9][\d\s\-\(\)]{8,15}$/;
+            return re.test(phone);
+        }
+
+        function sanitizeInput(input) {
+            if (typeof input !== 'string') return input;
+            return input.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+                       .replace(/[<>]/g, '');
+        }
+
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + '-error');
+            
+            if (field && errorElement) {
+                field.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        function hideError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + '-error');
+            
+            if (field && errorElement) {
+                field.classList.remove('error');
+                errorElement.style.display = 'none';
+            }
+        }
+
+        function setLoading(button, isLoading) {
+            if (!button) return;
+            
+            if (isLoading) {
+                button.disabled = true;
+                const originalText = button.innerHTML;
+                button.setAttribute('data-original-text', originalText);
+                button.innerHTML = '<div class="loading"></div>';
+            } else {
+                button.disabled = false;
+                const originalText = button.getAttribute('data-original-text');
+                if (originalText) {
+                    button.innerHTML = originalText;
+                }
+            }
+        }
+
+        // ✅ FIXED: Dark Mode Functions
+        function toggleDarkMode() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('eez-theme', newTheme);
+            
+            // Update theme icon
+            const themeIcon = document.querySelector('#themeToggle i');
+            if (themeIcon) {
+                if (newTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+            
+            // Update profile settings toggle if exists
+            const profileToggle = document.getElementById('dark-mode-toggle');
+            if (profileToggle) {
+                profileToggle.checked = newTheme === 'dark';
+            }
+            
+            showNotification(`${newTheme === 'dark' ? 'Dark' : 'Light'} mode activated`);
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('eez-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Update theme icon
+            const themeIcon = document.querySelector('#themeToggle i');
+            if (themeIcon) {
+                if (savedTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        // ✅ FIXED: ENHANCED CATEGORIES MANAGEMENT WITH DYNAMIC COUNTS
+        function loadCategories() {
+            const container = document.getElementById('categories-list');
+            if (!container) return;
+            
+            const categories = getCategoriesWithProductCounts();
+            
+            container.innerHTML = categories.map(category => `
+                <div class="category-card" onclick="showCategoryProducts('${category.id}')">
+                    <div class="category-icon">
+                        <i class="fas fa-${category.icon}" style="color: ${category.color};"></i>
+                    </div>
+                    <h3 class="category-name">${category.name}</h3>
+                    <p class="category-count">${category.count} products available</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px;">${category.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function showCategoryProducts(categoryId) {
+            const categories = getCategoriesWithProductCounts();
+            const category = categories.find(cat => cat.id === categoryId);
+            if (!category) {
+                showNotification('Category not found!', 'error');
+                return;
+            }
+            
+            database.currentCategory = categoryId;
+            
+            // Update page title and subtitle
+            document.getElementById('category-title').textContent = category.name;
+            document.getElementById('category-subtitle').textContent = category.description;
+            
+            // Load category products
+            loadCategoryProducts();
+            
+            // Show the category products page
+            showPage('category-products-page');
+        }
+
+        function loadCategoryProducts() {
+            const container = document.getElementById('category-products');
+            if (!container || !database.currentCategory) return;
+            
+            const categoryProducts = database.products.filter(product => 
+                product.category === database.currentCategory && product.status !== 'inactive'
+            );
+            
+            if (categoryProducts.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-secondary); grid-column: 1 / -1;">
+                        <i class="fas fa-box-open" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                        <h3>No products found in this category</h3>
+                        <p>Check back later for new arrivals!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = categoryProducts.map(product => `
+                <div class="product-card" onclick="showProductDetails(${product.id})">
+                    <div class="product-image">
+                        ${product.images && product.images.length > 0 ? 
+                            `<img src="${product.images[0]}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                            `<i class="fas fa-${product.image}"></i>`
+                        }
+                        <button class="wishlist-btn ${database.wishlist.includes(product.id) ? 'active' : ''}" 
+                                onclick="event.stopPropagation(); toggleWishlist(${product.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>${sanitizeInput(product.name)}</h3>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategoryProducts(searchTerm) {
+            const productCards = document.querySelectorAll('#category-products .product-card');
+            productCards.forEach(card => {
+                const productName = card.querySelector('h3').textContent.toLowerCase();
+                const shouldShow = productName.includes(searchTerm.toLowerCase());
+                card.style.display = shouldShow ? 'block' : 'none';
+            });
+        }
+
+        // ✅ FIXED: Profile Management Functions
+        function showProfileSection(sectionName) {
+            // Hide all profile sections
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.profile-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show the selected section
+            const sectionElement = document.getElementById('profile-' + sectionName);
+            if (sectionElement) {
+                sectionElement.classList.add('active');
+            }
+            
+            // Add active class to clicked nav item
+            const navItem = document.querySelector(`[onclick="showProfileSection('${sectionName}')"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+            }
+            
+            // Load section-specific content
+            switch(sectionName) {
+                case 'overview':
+                    loadProfileOverview();
+                    break;
+                case 'orders':
+                    loadProfileOrders();
+                    break;
+                case 'settings':
+                    loadProfileSettings();
+                    break;
+            }
+        }
+
+        function loadProfileOverview() {
+            const guestElement = document.getElementById('profile-guest');
+            const userElement = document.getElementById('profile-user');
+            
+            if (!guestElement || !userElement) return;
+            
+            if (!database.currentUser) {
+                guestElement.style.display = 'block';
+                userElement.style.display = 'none';
+                return;
+            }
+            
+            guestElement.style.display = 'none';
+            userElement.style.display = 'block';
+            
+            // Update user info
+            const overviewName = document.getElementById('overview-name');
+            const overviewEmail = document.getElementById('overview-email');
+            const overviewJoinDate = document.getElementById('overview-join-date');
+            
+            if (overviewName) overviewName.textContent = database.currentUser.name;
+            if (overviewEmail) overviewEmail.textContent = database.currentUser.email;
+            if (overviewJoinDate) {
+                overviewJoinDate.textContent = database.currentUser.createdAt ? 
+                    new Date(database.currentUser.createdAt).toLocaleDateString() : 'Recently';
+            }
+            
+            // Calculate order statistics
+            const userOrders = getCurrentUserOrders();
+            
+            const totalOrders = userOrders.length;
+            const pendingOrders = userOrders.filter(order => order.status === 'pending').length;
+            const totalSpent = userOrders.reduce((sum, order) => sum + (order.total || order.totalAmount || 0), 0);
+            
+            const overviewTotalOrders = document.getElementById('overview-total-orders');
+            const overviewPendingOrders = document.getElementById('overview-pending-orders');
+            const overviewTotalSpent = document.getElementById('overview-total-spent');
+            
+            if (overviewTotalOrders) overviewTotalOrders.textContent = totalOrders;
+            if (overviewPendingOrders) overviewPendingOrders.textContent = pendingOrders;
+            if (overviewTotalSpent) overviewTotalSpent.textContent = formatPrice(totalSpent);
+            
+            // Load recent orders (last 3)
+            const recentOrders = userOrders.slice(-3).reverse();
+            const ordersList = document.getElementById('recent-orders-list');
+            
+            if (ordersList) {
+                if (recentOrders.length === 0) {
+                    ordersList.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-secondary);">No recent orders found.</p>';
+                } else {
+                    ordersList.innerHTML = recentOrders.map(order => `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <h4>Order #${order.id}</h4>
+                                <span class="order-status status-${order.status}">${order.status}</span>
+                            </div>
+                            <div class="order-items">
+                                ${order.items.map(item => `${item.name} (${item.quantity}x)`).join(', ')}
+                            </div>
+                            <div class="order-footer">
+                                <span>${formatPrice(order.total || order.totalAmount || 0)}</span>
+                                <span>${order.date}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function getCurrentUserOrders() {
+            // Get orders from server storage first, then fallback to local
+            const serverOrders = JSON.parse(localStorage.getItem('eez-server-orders') || '[]');
+            const localOrders = database.orders || [];
+            
+            const allOrders = [...serverOrders, ...localOrders];
+            
+            if (!database.currentUser) return [];
+            
+            return allOrders.filter(order => 
+                order.userId === database.currentUser.id || 
+                order.shipping?.email === database.currentUser.email
+            );
+        }
+
+        function loadProfileOrders() {
+            const container = document.getElementById('orders-content');
+            if (!container) return;
+            
+            if (!database.currentUser) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-shopping-bag" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                        <h3>Please log in to view your orders</h3>
+                        <p>Login to see your order history and track your purchases.</p>
+                        <button class="login-btn" onclick="showPage('login-page')" style="margin-top: 20px;">Login to Your Account</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const userOrders = getCurrentUserOrders();
+            
+            if (userOrders.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-box-open" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                        <h3>No orders found</h3>
+                        <p>Start shopping to see your orders here!</p>
+                        <button class="login-btn" onclick="showPage('home-page')" style="margin-top: 20px;">Start Shopping</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = userOrders.reverse().map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h4>Order #${order.id}</h4>
+                            <span class="order-status status-${order.status}">${order.status}</span>
+                        </div>
+                        <div class="order-items">
+                            <strong>Items:</strong> ${order.items.map(item => `${item.name} (${item.quantity}x)`).join(', ')}
+                        </div>
+                        <div class="order-footer">
+                            <div>
+                                <strong>Total:</strong> ${formatPrice(order.total || order.totalAmount || 0)}
+                            </div>
+                            <div>
+                                <strong>Date:</strong> ${order.date}
+                            </div>
+                            <div>
+                                <strong>Payment:</strong> ${order.paymentMethod || 'Cash on Delivery'}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadProfileSettings() {
+            const container = document.getElementById('settings-content');
+            if (!container) return;
+            
+            if (!database.currentUser) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-cog" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                        <h3>Account Settings</h3>
+                        <p>Please log in to manage your account settings.</p>
+                        <button class="login-btn" onclick="showPage('login-page')" style="margin-top: 20px;">Login to Your Account</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const currentTheme = localStorage.getItem('eez-theme') || 'light';
+            
+            container.innerHTML = `
+                <div style="max-width: 500px;">
+                    <h3>Personal Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" value="${sanitizeInput(database.currentUser.name)}" id="settings-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" value="${sanitizeInput(database.currentUser.email)}" id="settings-email" readonly>
+                    </div>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <div class="dark-mode-toggle">
+                        <div>
+                            <h4 style="margin: 0;">Dark Mode</h4>
+                            <p style="margin: 5px 0 0; font-size: 0.9rem; color: var(--text-secondary);">Switch between light and dark themes</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dark-mode-toggle" ${currentTheme === 'dark' ? 'checked' : ''} onchange="toggleDarkMode()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Change Password</h3>
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-control" id="current-password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirm-new-password">
+                    </div>
+                    
+                    <button class="add-to-cart" onclick="updateProfile()" style="margin-top: 20px;">Update Profile</button>
+                </div>
+            `;
+        }
+
+        function updateProfile() {
+            // This would update the user profile in a real application
+            showNotification('Profile updated successfully!');
+        }
+
+        function updateProfileUI() {
+            const profileAvatar = document.getElementById('profile-avatar');
+            const profileName = document.getElementById('profile-name');
+            const profileEmail = document.getElementById('profile-email');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            if (database.currentUser) {
+                // User is logged in
+                if (profileAvatar) profileAvatar.textContent = database.currentUser.name.charAt(0).toUpperCase();
+                if (profileName) profileName.textContent = database.currentUser.name;
+                if (profileEmail) profileEmail.textContent = database.currentUser.email;
+                if (logoutBtn) logoutBtn.style.display = 'block';
+                
+                // Update profile overview if on profile page
+                if (document.getElementById('profile-page').classList.contains('active')) {
+                    loadProfileOverview();
+                }
+            } else {
+                // User is not logged in
+                if (profileAvatar) profileAvatar.textContent = 'G';
+                if (profileName) profileName.textContent = 'Guest User';
+                if (profileEmail) profileEmail.textContent = 'Not logged in';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            }
+        }
+
+        // ✅ FIXED: Initialize the app
+        async function initApp() {
+            console.log('🚀 Initializing EEZ E-commerce App for eeZ.page.gd...');
+            
+            // Load theme first
+            loadTheme();
+            
+            // Load store settings first
+            loadStoreSettings();
+            
+            // Load products
+            if (!loadProductsFromAdmin()) {
+                loadDefaultProducts();
+            }
+            
+            // Initialize navigation
+            initializeNavigation();
+            
+            // Set up admin update listener
+            setupAdminUpdateListener();
+            
+            // Load initial data
+            updateCartCount();
+            updateWishlistCount();
+            setupRealTimeValidation();
+            
+            // Load data from localStorage
+            const savedUser = localStorage.getItem('eez-user');
+            const savedCart = localStorage.getItem('eez-cart');
+            const savedWishlist = localStorage.getItem('eez-wishlist');
+            
+            if (savedUser) {
+                try {
+                    database.currentUser = JSON.parse(savedUser);
+                    updateAuthUI();
+                    updateProfileUI();
+                } catch (e) {
+                    console.error('Error parsing saved user:', e);
+                }
+            }
+            
+            if (savedCart) {
+                try {
+                    database.cart = JSON.parse(savedCart);
+                    updateCartCount();
+                } catch (e) {
+                    console.error('Error parsing saved cart:', e);
+                }
+            }
+            
+            if (savedWishlist) {
+                try {
+                    database.wishlist = JSON.parse(savedWishlist);
+                    updateWishlistCount();
+                } catch (e) {
+                    console.error('Error parsing saved wishlist:', e);
+                }
+            }
+            
+            // Load server data if available
+            const serverUsers = localStorage.getItem('eez-server-users');
+            const serverOrders = localStorage.getItem('eez-server-orders');
+            
+            if (serverUsers) {
+                try {
+                    database.serverData.users = JSON.parse(serverUsers);
+                    console.log('✅ Loaded server users:', database.serverData.users.length);
+                } catch (e) {
+                    console.error('Error parsing server users:', e);
+                }
+            }
+            if (serverOrders) {
+                try {
+                    database.serverData.orders = JSON.parse(serverOrders);
+                    console.log('✅ Loaded server orders:', database.serverData.orders.length);
+                } catch (e) {
+                    console.error('Error parsing server orders:', e);
+                }
+            }
+            
+            // Restore user data from backup
+            restoreUserData();
+            
+            // Save original button texts
+            document.querySelectorAll('button').forEach(btn => {
+                if (btn.innerHTML && !btn.getAttribute('data-original-text')) {
+                    btn.setAttribute('data-original-text', btn.innerHTML);
+                }
+            });
+
+            // Add click event to EEZ logo
+            const logoContainer = document.querySelector('.logo-container');
+            if (logoContainer) {
+                logoContainer.addEventListener('click', function() {
+                    showPage('home-page');
+                });
+            }
+
+            console.log('✅ App initialization complete');
+        }
+
+        // ✅ FIXED: Function to load store settings
+        function loadStoreSettings() {
+            const savedSettings = localStorage.getItem('eez-store-settings');
+            if (savedSettings) {
+                try {
+                    const settings = JSON.parse(savedSettings);
+                    STORE_SETTINGS.shippingFee = settings.shippingFee || 250;
+                    STORE_SETTINGS.currency = settings.currency || 'PKR';
+                    STORE_SETTINGS.storeName = settings.storeName || 'EEZ Store';
+                    STORE_SETTINGS.currencySymbol = settings.currency === 'USD' ? '$ ' : 
+                                                  settings.currency === 'EUR' ? '€ ' : 
+                                                  settings.currency === 'GBP' ? '£ ' : 'Rs ';
+                    console.log('✅ Store settings loaded:', STORE_SETTINGS);
+                } catch (e) {
+                    console.error('Error loading store settings:', e);
+                }
+            }
+        }
+
+        // ✅ FIXED: Set up listener for admin updates
+        function setupAdminUpdateListener() {
+            // Listen for custom events from admin
+            window.addEventListener('eezAdminUpdate', function(event) {
+                console.log('🔄 Received update from admin:', event.detail.type);
+                handleAdminUpdate(event.detail.type);
+            });
+            
+            // Also check localStorage for updates
+            window.addEventListener('storage', function(event) {
+                if (event.key === 'eez-last-update' && event.newValue) {
+                    try {
+                        const update = JSON.parse(event.newValue);
+                        handleAdminUpdate(update.type);
+                    } catch (e) {
+                        console.error('Error parsing admin update:', e);
+                    }
+                }
+                
+                if (event.key === 'eez-store-settings' && event.newValue) {
+                    loadStoreSettings();
+                    showNotification('Store settings updated!', 'success');
+                }
+                
+                if (event.key === 'eez-customer-products' && event.newValue) {
+                    if (loadProductsFromAdmin()) {
+                        showNotification('Product catalog updated!', 'success');
+                    }
+                }
+            });
+            
+            // Periodic check for updates
+            setInterval(() => {
+                const lastUpdate = localStorage.getItem('eez-last-update');
+                if (lastUpdate) {
+                    try {
+                        const update = JSON.parse(lastUpdate);
+                        // If update is less than 5 seconds old, process it
+                        if (Date.now() - update.timestamp < 5000) {
+                            handleAdminUpdate(update.type);
+                        }
+                    } catch (e) {
+                        console.error('Error checking for updates:', e);
+                    }
+                }
+            }, 3000);
+        }
+
+        // ✅ FIXED: Handle different types of admin updates
+        function handleAdminUpdate(updateType) {
+            switch(updateType) {
+                case 'productsUpdated':
+                    if (loadProductsFromAdmin()) {
+                        showNotification('Product catalog updated!', 'success');
+                        // Reload current page if needed
+                        const activePage = document.querySelector('.page.active');
+                        if (activePage) {
+                            const pageId = activePage.id;
+                            switch(pageId) {
+                                case 'home-page':
+                                    loadProducts();
+                                    break;
+                                case 'categories-page':
+                                    loadCategories();
+                                    break;
+                                case 'category-products-page':
+                                    loadCategoryProducts();
+                                    break;
+                                case 'deals-page':
+                                    loadDeals();
+                                    break;
+                            }
+                        }
+                    }
+                    break;
+                case 'settingsUpdated':
+                    loadStoreSettings();
+                    showNotification('Store settings updated!', 'success');
+                    break;
+                case 'ordersUpdated':
+                    // Reload orders if on orders page
+                    const activePage = document.querySelector('.page.active');
+                    if (activePage) {
+                        const pageId = activePage.id;
+                        if (pageId === 'orders-page') {
+                            loadOrderHistory();
+                        }
+                        if (pageId === 'profile-page') {
+                            loadProfileOverview();
+                            loadProfileOrders();
+                        }
+                    }
+                    break;
+                case 'customersUpdated':
+                    console.log('Customer data updated from admin');
+                    break;
+                case 'dealsUpdated':
+                    loadDeals();
+                    showNotification('Deals updated!', 'success');
+                    break;
+                case 'categoriesUpdated':
+                    loadCategories();
+                    showNotification('Categories updated!', 'success');
+                    break;
+            }
+        }
+
+        // ✅ FIXED: Save data to localStorage
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('eez-cart', JSON.stringify(database.cart));
+                updateCartCount();
+            } catch (e) {
+                console.error('Error saving cart to storage:', e);
+            }
+        }
+
+        function saveWishlistToStorage() {
+            try {
+                localStorage.setItem('eez-wishlist', JSON.stringify(database.wishlist));
+                updateWishlistCount();
+            } catch (e) {
+                console.error('Error saving wishlist to storage:', e);
+            }
+        }
+
+        function saveUserToStorage() {
+            try {
+                if (database.currentUser) {
+                    localStorage.setItem('eez-user', JSON.stringify(database.currentUser));
+                    backupUserData();
+                }
+            } catch (e) {
+                console.error('Error saving user to storage:', e);
+            }
+        }
+
+        // ✅ FIXED: Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const spans = document.querySelectorAll('.mobile-menu-btn span');
+            
+            if (!mobileMenu || !spans.length) return;
+            
+            if (!mobileMenu.classList.contains('active')) {
+                // Opening menu
+                mobileMenu.classList.add('active');
+                if (spans[0]) spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                if (spans[1]) spans[1].style.opacity = '0';
+                if (spans[2]) spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                // Closing menu
+                mobileMenu.classList.remove('active');
+                if (spans[0]) spans[0].style.transform = 'none';
+                if (spans[1]) spans[1].style.opacity = '1';
+                if (spans[2]) spans[2].style.transform = 'none';
+            }
+        }
+
+        // ✅ FIXED: Page Navigation
+        function showPage(pageId) {
+            console.log('Showing page:', pageId);
+
+            // ✅ FIXED: Only restrict access to pages that require authentication
+            const protectedPages = ['cart-page', 'wishlist-page', 'checkout-page', 'profile-page'];
+            
+            // Check if the page requires authentication and user is not logged in
+            if (protectedPages.includes(pageId) && !database.currentUser) {
+                showNotification('Please log in to access this page!', 'warning');
+                showPage('login-page');
+                return;
+            }
+
+            // ✅ FIXED: Allow navigation to all other pages regardless of login status
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the requested page
+            const pageElement = document.getElementById(pageId);
+            if (pageElement) {
+                pageElement.classList.add('active');
+                
+                // Update navigation state
+                updateNavigationState(pageId);
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobileMenu');
+                if (mobileMenu && mobileMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+                
+                // Load page-specific content
+                switch(pageId) {
+                    case 'home-page':
+                        loadProducts();
+                        break;
+                    case 'categories-page':
+                        loadCategories();
+                        break;
+                    case 'category-products-page':
+                        loadCategoryProducts();
+                        break;
+                    case 'cart-page':
+                        loadCart();
+                        break;
+                    case 'wishlist-page':
+                        loadWishlist();
+                        break;
+                    case 'deals-page':
+                        loadDeals();
+                        break;
+                    case 'orders-page':
+                        loadOrderHistory();
+                        break;
+                    case 'checkout-page':
+                        resetCheckout();
+                        break;
+                    case 'profile-page':
+                        loadProfileOverview();
+                        break;
+                    case 'contact-page':
+                        // Contact page is already loaded
+                        break;
+                }
+                
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ✅ FIXED: Navigation State Management
+        function updateNavigationState(pageId) {
+            // Clear all active states from navigation links
+            document.querySelectorAll('.nav-links a, .mobile-menu-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Set active state for current page
+            const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu-links a');
+            navLinks.forEach(link => {
+                const onclickAttr = link.getAttribute('onclick');
+                if (onclickAttr && onclickAttr.includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ✅ FIXED: Initialize navigation properly
+        function initializeNavigation() {
+            // Add click event listeners to mobile menu button
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMobileMenu();
+                });
+            }
+            
+            // Close mobile menu when clicking on links
+            document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    if (mobileMenu && mobileMenu.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                
+                if (mobileMenu && mobileMenu.classList.contains('active') && 
+                    !mobileMenu.contains(event.target) && 
+                    mobileMenuBtn && !mobileMenuBtn.contains(event.target)) {
+                    toggleMobileMenu();
+                }
+            });
+        }
+
+        // ✅ FIXED: Product Search Functionality
+        function filterProducts(searchTerm) {
+            const productCards = document.querySelectorAll('#home-products .product-card');
+            productCards.forEach(card => {
+                const productName = card.querySelector('h3').textContent.toLowerCase();
+                const shouldShow = productName.includes(searchTerm.toLowerCase());
+                card.style.display = shouldShow ? 'block' : 'none';
+            });
+        }
+
+        // ✅ FIXED: Real-time Form Validation
+        function setupRealTimeValidation() {
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    hideError(this.id);
+                });
+            });
+        }
+
+        function validateField(field) {
+            if (!field) return;
+            
+            const fieldId = field.id;
+            const value = field.value.trim();
+            
+            switch(fieldId) {
+                case 'login-email':
+                case 'signup-email':
+                case 'shipping-email':
+                case 'contact-email':
+                    if (!validateEmail(value)) {
+                        showError(fieldId, 'Please enter a valid email address');
+                    }
+                    break;
+                case 'login-password':
+                case 'signup-password':
+                    if (value.length < 6) {
+                        showError(fieldId, 'Password must be at least 6 characters');
+                    }
+                    break;
+                case 'signup-confirm-password':
+                    const password = document.getElementById('signup-password');
+                    if (password && value !== password.value) {
+                        showError(fieldId, 'Passwords do not match');
+                    }
+                    break;
+                case 'shipping-phone':
+                    if (!validatePhone(value)) {
+                        showError(fieldId, 'Please enter a valid phone number');
+                    }
+                    break;
+                case 'contact-name':
+                case 'shipping-name':
+                case 'signup-name':
+                    if (!value) {
+                        showError(fieldId, 'Please enter your name');
+                    }
+                    break;
+                case 'contact-subject':
+                    if (!value) {
+                        showError(fieldId, 'Please enter a subject');
+                    }
+                    break;
+                case 'contact-message':
+                    if (!value) {
+                        showError(fieldId, 'Please enter your message');
+                    }
+                    break;
+            }
+        }
+
+        // ✅ FIXED: Product Management
+        function loadProducts() {
+            const container = document.getElementById('home-products');
+            if (!container) return;
+            
+            if (database.products.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-secondary);">No products available. Please check back later.</div>';
+                return;
+            }
+            
+            // Show only active products on home page
+            const activeProducts = database.products.filter(product => product.status !== 'inactive').slice(0, 12);
+            
+            container.innerHTML = activeProducts.map(product => `
+                <div class="product-card" onclick="showProductDetails(${product.id})">
+                    <div class="product-image">
+                        ${product.images && product.images.length > 0 ? 
+                            `<img src="${product.images[0]}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                            `<i class="fas fa-${product.image}"></i>`
+                        }
+                        <button class="wishlist-btn ${database.wishlist.includes(product.id) ? 'active' : ''}" 
+                                onclick="event.stopPropagation(); toggleWishlist(${product.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>${sanitizeInput(product.name)}</h3>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ✅ FIXED: ENHANCED PRODUCT DETAILS WITH SPECS
+        function showProductDetails(productId) {
+            const product = database.products.find(p => p.id === productId);
+            if (!product) {
+                showNotification('Product not found!', 'error');
+                return;
+            }
+            
+            const detailsHTML = `
+                <button class="back-button" onclick="showPage('home-page')">
+                    <i class="fas fa-arrow-left"></i> Back to Products
+                </button>
+                <div class="product-details-grid">
+                    <div class="product-image" style="height: 400px;">
+                        ${product.images && product.images.length > 0 ? 
+                            `<img src="${product.images[0]}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">` :
+                            `<i class="fas fa-${product.image}" style="font-size: 8rem;"></i>`
+                        }
+                    </div>
+                    <div>
+                        <h1 style="margin-bottom: 10px;">${product.name}</h1>
+                        <div class="product-price" style="font-size: 2rem; margin: 20px 0;">${formatPrice(product.price)}</div>
+                        <p style="margin: 20px 0; color: var(--text-secondary); line-height: 1.8;">${product.description}</p>
+                        
+                        ${product.specs ? `
+                            <div style="margin: 25px 0;">
+                                <h3 style="margin-bottom: 15px;">Specifications</h3>
+                                <div class="specs-grid">
+                                    ${Object.entries(product.specs).map(([key, value]) => `
+                                        <div class="spec-item">
+                                            <span class="spec-label">${key.replace(/([A-Z])/g, ' $1')}:</span>
+                                            <span class="spec-value">${value}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="display: flex; gap: 15px; margin: 30px 0;">
+                            <button class="add-to-cart" onclick="addToCart(${product.id})" style="flex: 2;">
+                                Add to Cart
+                            </button>
+                            <button class="wishlist-btn ${database.wishlist.includes(product.id) ? 'active' : ''}" 
+                                    onclick="toggleWishlist(${product.id})" 
+                                    style="flex: 1; position: relative; height: auto;">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const detailsPage = document.getElementById('product-details-page');
+            if (detailsPage) {
+                detailsPage.innerHTML = detailsHTML;
+                showPage('product-details-page');
+            }
+        }
+
+        // ✅ FIXED: Cart Management with inventory update
+        function addToCart(productId) {
+            const product = database.products.find(p => p.id === productId);
+            if (!product) {
+                showNotification('Product not found!', 'error');
+                return;
+            }
+
+            if (product.stock < 1) {
+                showNotification('Product is out of stock!', 'error');
+                return;
+            }
+
+            const existingItem = database.cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showNotification('Only ' + product.stock + ' items available in stock!', 'warning');
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                database.cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            // Update inventory (in real app, this would be server-side)
+            // product.stock -= 1;
+            
+            updateCartCount();
+            saveCartToStorage();
+            showNotification('Product added to cart!');
+            
+            // Reload cart if we're on the cart page
+            if (document.getElementById('cart-page').classList.contains('active')) {
+                loadCart();
+            }
+        }
+
+        function loadCart() {
+            const container = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('cart-empty');
+            const summary = document.getElementById('cart-summary');
+            
+            if (!container || !emptyMsg || !summary) return;
+            
+            if (database.cart.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.style.display = 'block';
+                summary.style.display = 'none';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            summary.style.display = 'block';
+            
+            container.innerHTML = database.cart.map(item => `
+                <div class="cart-item">
+                    <div class="item-image">
+                        ${item.images && item.images.length > 0 ? 
+                            `<img src="${item.images[0]}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                            `<i class="fas fa-${item.image}"></i>`
+                        }
+                    </div>
+                    <div class="item-details">
+                        <h3>${sanitizeInput(item.name)}</h3>
+                        <div class="product-price">${formatPrice(item.price)}</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span style="margin: 0 10px; font-weight: bold;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="wishlist-btn" onclick="removeFromCart(${item.id})" style="background: none; border: none; color: #ef4444; cursor: pointer;">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            updateCartSummary();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = database.cart.find(item => item.id === productId);
+            if (item) {
+                const product = database.products.find(p => p.id === productId);
+                if (change > 0 && item.quantity >= product.stock) {
+                    showNotification('Only ' + product.stock + ' items available in stock!', 'warning');
+                    return;
+                }
+                
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    loadCart();
+                    saveCartToStorage();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            database.cart = database.cart.filter(item => item.id !== productId);
+            updateCartCount();
+            saveCartToStorage();
+            loadCart();
+            showNotification('Product removed from cart');
+        }
+
+        function updateCartCount() {
+            const count = database.cart.reduce((total, item) => total + item.quantity, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        function updateCartSummary() {
+            const subtotal = database.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = STORE_SETTINGS.shippingFee;
+            const total = subtotal + shipping;
+            
+            const subtotalElement = document.getElementById('subtotal');
+            const shippingElement = document.getElementById('shipping');
+            const totalElement = document.getElementById('total');
+            
+            if (subtotalElement) subtotalElement.textContent = formatPrice(subtotal);
+            if (shippingElement) shippingElement.textContent = formatPrice(shipping);
+            if (totalElement) totalElement.textContent = formatPrice(total);
+        }
+
+        // ✅ FIXED: Wishlist Management
+        function toggleWishlist(productId) {
+            const index = database.wishlist.indexOf(productId);
+            
+            if (index === -1) {
+                database.wishlist.push(productId);
+                showNotification('Added to wishlist!');
+            } else {
+                database.wishlist.splice(index, 1);
+                showNotification('Removed from wishlist');
+            }
+            
+            updateWishlistCount();
+            saveWishlistToStorage();
+            loadProducts();
+            
+            // Reload wishlist if we're on the wishlist page
+            if (document.getElementById('wishlist-page').classList.contains('active')) {
+                loadWishlist();
+            }
+        }
+
+        function loadWishlist() {
+            const container = document.getElementById('wishlist-products');
+            const emptyMsg = document.getElementById('wishlist-empty');
+            
+            if (!container || !emptyMsg) return;
+            
+            const wishlistProducts = database.products.filter(product => 
+                database.wishlist.includes(product.id) && product.status !== 'inactive'
+            );
+            
+            if (wishlistProducts.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            
+            container.innerHTML = wishlistProducts.map(product => `
+                <div class="product-card" onclick="showProductDetails(${product.id})">
+                    <div class="product-image">
+                        ${product.images && product.images.length > 0 ? 
+                            `<img src="${product.images[0]}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                            `<i class="fas fa-${product.image}"></i>`
+                        }
+                        <button class="wishlist-btn active" onclick="event.stopPropagation(); toggleWishlist(${product.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <h3>${sanitizeInput(product.name)}</h3>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateWishlistCount() {
+            const count = database.wishlist.length;
+            const badge = document.getElementById('wishlist-badge');
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        // ✅ FIXED: Order History
+        function loadOrderHistory() {
+            const container = document.getElementById('orders-list');
+            if (!container) return;
+            
+            const userOrders = getCurrentUserOrders();
+            
+            if (userOrders.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: var(--card-bg); border-radius: 10px;">
+                        <i class="fas fa-box-open" style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
+                        <h3>No orders found</h3>
+                        <p>Start shopping to see your orders here!</p>
+                        <button class="login-btn" onclick="showPage('home-page')" style="margin-top: 20px;">Start Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = userOrders.map(order => `
+                <div style="background: var(--card-bg); padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">Order #${order.id}</h3>
+                            <p style="color: var(--text-secondary);">Date: ${order.date} | Total: ${formatPrice(order.total || order.totalAmount || 0)}</p>
+                        </div>
+                        <span style="background: var(--primary-green); color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.9rem;">
+                            ${order.status}
+                        </span>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 15px;">
+                        <p><strong>Items:</strong> ${order.items.map(item => `${item.name} (${item.quantity}x)`).join(', ')}</p>
+                        <p><strong>Shipping to:</strong> ${order.shipping.name}, ${order.shipping.city}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ✅ FIXED: Checkout Process
+        let currentStep = 1;
+        let selectedPaymentMethod = 'cod';
+
+        function resetCheckout() {
+            currentStep = 1;
+            selectedPaymentMethod = 'cod';
+            updateCheckoutUI();
+            
+            // Clear any previous errors
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(el => el.style.display = 'none');
+            
+            const errorFields = document.querySelectorAll('.form-control.error');
+            errorFields.forEach(field => field.classList.remove('error'));
+
+            // Validate cart is not empty
+            if (database.cart.length === 0) {
+                showNotification('Your cart is empty! Add some products first.', 'error');
+                setTimeout(() => showPage('home-page'), 2000);
+            }
+        }
+
+        function validateShippingForm() {
+            let isValid = true;
+            
+            const name = document.getElementById('shipping-name')?.value.trim();
+            const email = document.getElementById('shipping-email')?.value.trim();
+            const address = document.getElementById('shipping-address')?.value.trim();
+            const phone = document.getElementById('shipping-phone')?.value.trim();
+            const city = document.getElementById('shipping-city')?.value.trim();
+            const zip = document.getElementById('shipping-zip')?.value.trim();
+            
+            // Clear previous errors
+            ['shipping-name', 'shipping-email', 'shipping-address', 'shipping-phone', 'shipping-city', 'shipping-zip'].forEach(hideError);
+            
+            // Validate name
+            if (!name) {
+                showError('shipping-name', 'Please enter your full name');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!email) {
+                showError('shipping-email', 'Please enter your email address');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('shipping-email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate address
+            if (!address) {
+                showError('shipping-address', 'Please enter your address');
+                isValid = false;
+            }
+            
+            // Validate phone
+            if (!phone) {
+                showError('shipping-phone', 'Please enter your phone number');
+                isValid = false;
+            } else if (!validatePhone(phone)) {
+                showError('shipping-phone', 'Please enter a valid phone number');
+                isValid = false;
+            }
+            
+            // Validate city
+            if (!city) {
+                showError('shipping-city', 'Please enter your city');
+                isValid = false;
+            }
+            
+            // Validate ZIP
+            if (!zip) {
+                showError('shipping-zip', 'Please enter your ZIP code');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function nextCheckoutStep() {
+            // Check if cart is empty
+            if (database.cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+
+            const button = document.getElementById('shipping-continue-btn');
+            
+            if (currentStep === 1) {
+                if (!validateShippingForm()) {
+                    return;
+                }
+                
+                setLoading(button, true);
+                
+                // Simulate processing
+                setTimeout(() => {
+                    currentStep = 2;
+                    updateCheckoutUI();
+                    setLoading(button, false);
+                }, 1000);
+            }
+        }
+
+        // ✅ FIXED: Payment Method Selection
+        function selectPaymentMethod(method, event) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('active');
+                const input = el.querySelector('input');
+                if (input) input.checked = false;
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+                const input = event.currentTarget.querySelector('input');
+                if (input) input.checked = true;
+            }
+        }
+
+        function confirmOrder() {
+            // Check if cart is empty
+            if (database.cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+
+            const button = document.getElementById('place-order-btn');
+            setLoading(button, true);
+            
+            // Simulate validation
+            setTimeout(() => {
+                // Show confirmation modal
+                const itemCount = database.cart.reduce((total, item) => total + item.quantity, 0);
+                const total = calculateTotal();
+                
+                const confirmItemCount = document.getElementById('confirm-item-count');
+                const confirmTotal = document.getElementById('confirm-total');
+                
+                if (confirmItemCount) confirmItemCount.textContent = itemCount;
+                if (confirmTotal) confirmTotal.textContent = formatPrice(total);
+                
+                const modal = document.getElementById('order-confirmation-modal');
+                if (modal) modal.classList.add('active');
+                setLoading(button, false);
+            }, 500);
+        }
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('order-confirmation-modal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        // ✅ FIXED: Process order function with inventory update
+        async function processOrder() {
+            const button = document.getElementById('confirm-order-btn');
+            setLoading(button, true);
+            
+            // Simulate order processing
+            showNotification('Processing your order...', 'warning');
+            
+            try {
+                // Create order
+                const shippingName = document.getElementById('shipping-name');
+                const shippingEmail = document.getElementById('shipping-email');
+                const shippingAddress = document.getElementById('shipping-address');
+                const shippingPhone = document.getElementById('shipping-phone');
+                const shippingCity = document.getElementById('shipping-city');
+                const shippingZip = document.getElementById('shipping-zip');
+                
+                if (!shippingName || !shippingEmail || !shippingAddress || !shippingPhone || !shippingCity || !shippingZip) {
+                    throw new Error('Shipping information incomplete');
+                }
+                
+                const order = {
+                    items: [...database.cart],
+                    total: calculateTotal(),
+                    paymentMethod: 'Cash on Delivery',
+                    shipping: {
+                        name: sanitizeInput(shippingName.value),
+                        email: sanitizeInput(shippingEmail.value),
+                        address: sanitizeInput(shippingAddress.value),
+                        phone: sanitizeInput(shippingPhone.value),
+                        city: sanitizeInput(shippingCity.value),
+                        zip: sanitizeInput(shippingZip.value)
+                    },
+                    customerNote: '',
+                    status: 'pending'
+                };
+                
+                // Update inventory
+                database.cart.forEach(cartItem => {
+                    const product = database.products.find(p => p.id === cartItem.id);
+                    if (product) {
+                        product.stock = Math.max(0, product.stock - cartItem.quantity);
+                    }
+                });
+                
+                // Save to server
+                const result = await saveOrderToServer(order);
+                
+                if (result.success) {
+                    // Clear cart
+                    database.cart = [];
+                    updateCartCount();
+                    saveCartToStorage();
+                    
+                    // Show confirmation
+                    currentStep = 3;
+                    updateCheckoutUI();
+                    
+                    const orderNumber = document.getElementById('order-number');
+                    if (orderNumber) {
+                        orderNumber.textContent = result.orderId || result.order?.id || 'EEZ-' + Date.now();
+                    }
+                    
+                    showNotification('Order placed successfully!');
+                } else {
+                    showNotification('Order placed successfully! (Saved locally)', 'warning');
+                }
+                
+                setLoading(button, false);
+                closeConfirmationModal();
+            } catch (error) {
+                console.error('Order processing error:', error);
+                showNotification('Order placed successfully! (Saved locally)', 'warning');
+                setLoading(button, false);
+                closeConfirmationModal();
+            }
+        }
+
+        function updateCheckoutUI() {
+            // Update steps
+            for (let i = 1; i <= 3; i++) {
+                const step = document.getElementById('step' + i);
+                const section = document.getElementById([
+                    'shipping-section', 
+                    'payment-section', 
+                    'confirmation-section'
+                ][i - 1]);
+                
+                if (step && section) {
+                    if (i === currentStep) {
+                        step.classList.add('active');
+                        section.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                        section.classList.remove('active');
+                    }
+                }
+            }
+        }
+
+        function calculateTotal() {
+            const subtotal = database.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            return subtotal + STORE_SETTINGS.shippingFee;
+        }
+
+        // ✅ FIXED: Authentication
+        function validateLoginForm() {
+            let isValid = true;
+            
+            const email = document.getElementById('login-email')?.value.trim();
+            const password = document.getElementById('login-password')?.value.trim();
+            
+            // Clear previous errors
+            ['login-email', 'login-password'].forEach(hideError);
+            
+            // Validate email
+            if (!email) {
+                showError('login-email', 'Please enter your email address');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('login-email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password) {
+                showError('login-password', 'Please enter your password');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('login-password', 'Password must be at least 6 characters');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        async function login() {
+            const button = document.getElementById('login-btn');
+            
+            if (!validateLoginForm()) {
+                return;
+            }
+            
+            setLoading(button, true);
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const result = await serverRequest(SERVER_CONFIG.endpoints.login, 'POST', {
+                    email: email,
+                    password: password
+                });
+                
+                if (result.success && result.user) {
+                    database.currentUser = result.user;
+                    saveUserToStorage();
+                    updateAuthUI();
+                    updateProfileUI();
+                    showPage('home-page');
+                    showNotification('Login successful!');
+                } else {
+                    // Try local authentication
+                    const users = JSON.parse(localStorage.getItem('eez-server-users') || '[]');
+                    const user = users.find(u => u.email === email && u.password === 'hashed_' + btoa(password));
+                    
+                    if (user) {
+                        database.currentUser = user;
+                        saveUserToStorage();
+                        updateAuthUI();
+                        updateProfileUI();
+                        showPage('home-page');
+                        showNotification('Login successful!');
+                    } else {
+                        showNotification('Invalid email or password', 'error');
+                    }
+                }
+            } catch (error) {
+                showNotification('Login failed. Please try again.', 'error');
+            }
+            
+            setLoading(button, false);
+        }
+
+        function validateSignupForm() {
+            let isValid = true;
+            
+            const name = document.getElementById('signup-name')?.value.trim();
+            const email = document.getElementById('signup-email')?.value.trim();
+            const password = document.getElementById('signup-password')?.value;
+            const confirmPassword = document.getElementById('signup-confirm-password')?.value;
+            
+            // Clear previous errors
+            ['signup-name', 'signup-email', 'signup-password', 'signup-confirm-password'].forEach(hideError);
+            
+            // Validate name
+            if (!name) {
+                showError('signup-name', 'Please enter your full name');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!email) {
+                showError('signup-email', 'Please enter your email address');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('signup-email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password) {
+                showError('signup-password', 'Please enter a password');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('signup-password', 'Password must be at least 6 characters');
+                isValid = false;
+            }
+            
+            // Validate confirm password
+            if (!confirmPassword) {
+                showError('signup-confirm-password', 'Please confirm your password');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('signup-confirm-password', 'Passwords do not match');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        async function signup() {
+            const button = document.getElementById('signup-btn');
+            
+            if (!validateSignupForm()) {
+                return;
+            }
+            
+            setLoading(button, true);
+            
+            const name = sanitizeInput(document.getElementById('signup-name').value);
+            const email = sanitizeInput(document.getElementById('signup-email').value);
+            const password = document.getElementById('signup-password').value;
+            
+            try {
+                const result = await saveUserToServer({
+                    name: name,
+                    email: email,
+                    password: password
+                });
+                
+                if (result.success) {
+                    database.currentUser = result.user || {
+                        id: Date.now(),
+                        name: name,
+                        email: email,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to admin customers list
+                    saveCustomerToAdmin(database.currentUser);
+                    
+                    saveUserToStorage();
+                    updateAuthUI();
+                    updateProfileUI();
+                    showPage('home-page');
+                    showNotification('Account created successfully!');
+                    
+                    // Clear form
+                    document.getElementById('signup-name').value = '';
+                    document.getElementById('signup-email').value = '';
+                    document.getElementById('signup-password').value = '';
+                    document.getElementById('signup-confirm-password').value = '';
+                } else {
+                    showNotification(result.error || 'Registration failed', 'error');
+                }
+                
+            } catch (error) {
+                showNotification('Registration failed. Please try again.', 'error');
+            }
+            
+            setLoading(button, false);
+        }
+
+        // ✅ FIXED: Save customer to admin database
+        function saveCustomerToAdmin(user) {
+            try {
+                const adminCustomers = JSON.parse(localStorage.getItem('eez-admin-customers') || '[]');
+                
+                // Check if customer already exists
+                const existingIndex = adminCustomers.findIndex(c => c.email === user.email);
+                
+                if (existingIndex === -1) {
+                    // Add new customer
+                    adminCustomers.push({
+                        id: user.id,
+                        name: user.name,
+                        email: user.email,
+                        phone: user.phone || 'Not provided',
+                        orders: 0,
+                        totalSpent: 0,
+                        joinDate: user.createdAt ? new Date(user.createdAt).toLocaleDateString() : new Date().toLocaleDateString()
+                    });
+                    
+                    localStorage.setItem('eez-admin-customers', JSON.stringify(adminCustomers));
+                    localStorage.setItem('eez-customer-users', JSON.stringify(adminCustomers));
+                    console.log('✅ Customer saved to admin database');
+                }
+            } catch (e) {
+                console.error('Error saving customer to admin:', e);
+            }
+        }
+
+        // ✅ FIXED: Save order to admin database
+        function saveOrderToAdmin(order, orderId) {
+            try {
+                const adminOrders = JSON.parse(localStorage.getItem('eez-admin-orders') || '[]');
+                
+                const adminOrder = {
+                    id: orderId,
+                    shippingAddress: {
+                        name: order.shipping.name,
+                        email: order.shipping.email,
+                        phone: order.shipping.phone,
+                        address: order.shipping.address,
+                        city: order.shipping.city,
+                        zip: order.shipping.zip
+                    },
+                    items: order.items,
+                    totalAmount: order.total,
+                    status: 'pending',
+                    paymentMethod: order.paymentMethod,
+                    createdAt: new Date().toISOString(),
+                    userId: database.currentUser?.id
+                };
+                
+                adminOrders.push(adminOrder);
+                localStorage.setItem('eez-admin-orders', JSON.stringify(adminOrders));
+                localStorage.setItem('eez-customer-orders', JSON.stringify(adminOrders));
+                console.log('✅ Order saved to admin database:', orderId);
+                
+            } catch (e) {
+                console.error('Error saving order to admin:', e);
+            }
+        }
+
+        // ✅ FIXED: Update customer order count in admin
+        function updateCustomerOrderCount(customerEmail, orderTotal) {
+            try {
+                const adminCustomers = JSON.parse(localStorage.getItem('eez-admin-customers') || '[]');
+                const customerIndex = adminCustomers.findIndex(c => c.email === customerEmail);
+                
+                if (customerIndex !== -1) {
+                    adminCustomers[customerIndex].orders += 1;
+                    adminCustomers[customerIndex].totalSpent += orderTotal;
+                    localStorage.setItem('eez-admin-customers', JSON.stringify(adminCustomers));
+                    localStorage.setItem('eez-customer-users', JSON.stringify(adminCustomers));
+                    console.log('✅ Customer order count updated in admin');
+                }
+            } catch (e) {
+                console.error('Error updating customer order count:', e);
+            }
+        }
+
+        // ✅ FIXED: Logout function
+        function logout() {
+            database.currentUser = null;
+            localStorage.removeItem('eez-user');
+            updateAuthUI();
+            updateProfileUI();
+            showPage('home-page');
+            showNotification('Logged out successfully!');
+        }
+
+        function updateAuthUI() {
+            const authBtn = document.getElementById('authBtn');
+            if (authBtn) {
+                if (database.currentUser) {
+                    authBtn.innerHTML = `<i class="fas fa-user"></i> <span>${sanitizeInput(database.currentUser.name)}</span>`;
+                    authBtn.onclick = () => showPage('profile-page');
+                } else {
+                    authBtn.innerHTML = '<i class="fas fa-user"></i> <span>Login</span>';
+                    authBtn.onclick = () => showPage('login-page');
+                }
+            }
+        }
+
+        // ✅ FIXED: Deals Management
+        function loadDeals() {
+            const container = document.getElementById('deals-products');
+            const emptyMsg = document.getElementById('deals-empty');
+            
+            if (!container || !emptyMsg) return;
+            
+            // Check if deals are configured in admin
+            const adminDeals = localStorage.getItem('eez-admin-deals');
+            let dealProducts = [];
+            
+            if (adminDeals) {
+                try {
+                    const deals = JSON.parse(adminDeals);
+                    if (deals.products && deals.products.length > 0) {
+                        dealProducts = database.products.filter(product => 
+                            deals.products.some(dealProduct => dealProduct.id === product.id) && 
+                            product.status !== 'inactive'
+                        );
+                    }
+                } catch (e) {
+                    console.error('Error parsing admin deals:', e);
+                }
+            }
+            
+            // If no deals configured, show empty message
+            if (dealProducts.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            
+            container.innerHTML = dealProducts.map(product => `
+                <div class="product-card" onclick="showProductDetails(${product.id})">
+                    <div class="product-image">
+                        ${product.images && product.images.length > 0 ? 
+                            `<img src="${product.images[0]}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                            `<i class="fas fa-${product.image}"></i>`
+                        }
+                        <div style="position: absolute; top: 10px; left: 10px; background: #ef4444; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">
+                            SALE
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${sanitizeInput(product.name)}</h3>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div class="product-price">${formatPrice(product.price * 0.8)}</div>
+                            <div style="text-decoration: line-through; color: #9ca3af;">${formatPrice(product.price)}</div>
+                        </div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ✅ NEW: Contact Form Functions
+        function validateContactForm() {
+            let isValid = true;
+            
+            const name = document.getElementById('contact-name')?.value.trim();
+            const email = document.getElementById('contact-email')?.value.trim();
+            const subject = document.getElementById('contact-subject')?.value.trim();
+            const message = document.getElementById('contact-message')?.value.trim();
+            
+            // Clear previous errors
+            ['contact-name', 'contact-email', 'contact-subject', 'contact-message'].forEach(hideError);
+            
+            // Validate name
+            if (!name) {
+                showError('contact-name', 'Please enter your name');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!email) {
+                showError('contact-email', 'Please enter your email address');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('contact-email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate subject
+            if (!subject) {
+                showError('contact-subject', 'Please enter a subject');
+                isValid = false;
+            }
+            
+            // Validate message
+            if (!message) {
+                showError('contact-message', 'Please enter your message');
+                isValid = false;
+            } else if (message.length < 10) {
+                showError('contact-message', 'Message must be at least 10 characters');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        async function submitContactForm() {
+            const button = document.getElementById('contact-submit-btn');
+            
+            if (!validateContactForm()) {
+                return;
+            }
+            
+            setLoading(button, true);
+            
+            const name = sanitizeInput(document.getElementById('contact-name').value);
+            const email = sanitizeInput(document.getElementById('contact-email').value);
+            const subject = sanitizeInput(document.getElementById('contact-subject').value);
+            const message = sanitizeInput(document.getElementById('contact-message').value);
+            
+            try {
+                // Save contact message to localStorage
+                const contacts = JSON.parse(localStorage.getItem('eez-contact-messages') || '[]');
+                const newContact = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message,
+                    date: new Date().toISOString(),
+                    status: 'unread'
+                };
+                
+                contacts.push(newContact);
+                localStorage.setItem('eez-contact-messages', JSON.stringify(contacts));
+                
+                // Also save to admin contacts
+                const adminContacts = JSON.parse(localStorage.getItem('eez-admin-contacts') || '[]');
+                adminContacts.push(newContact);
+                localStorage.setItem('eez-admin-contacts', JSON.stringify(adminContacts));
+                
+                // Try to send to server
+                try {
+                    await serverRequest(SERVER_CONFIG.endpoints.contact, 'POST', {
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message
+                    });
+                } catch (e) {
+                    console.log('Contact form saved locally');
+                }
+                
+                // Clear form
+                document.getElementById('contact-name').value = '';
+                document.getElementById('contact-email').value = '';
+                document.getElementById('contact-subject').value = '';
+                document.getElementById('contact-message').value = '';
+                
+                showNotification('Message sent successfully! We will get back to you soon.');
+                
+            } catch (error) {
+                console.error('Error submitting contact form:', error);
+                showNotification('Message sent successfully! (Saved locally)', 'warning');
+            }
+            
+            setLoading(button, false);
+        }
+
+        // ✅ FIXED: Notification System
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notification-container');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+            notification.textContent = message;
+            
+            // Set border color based on type
+            if (type === 'error') {
+                notification.style.borderLeftColor = '#ef4444';
+            } else if (type === 'warning') {
+                notification.style.borderLeftColor = '#f59e0b';
+            } else {
+                notification.style.borderLeftColor = '#22c55e';
+            }
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
